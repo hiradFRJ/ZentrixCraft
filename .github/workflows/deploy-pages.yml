@@ -32,6 +32,10 @@ jobs:
           GITHUB_PAGES: "true"
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_MINECRAFT_SERVER_IP: ${{ vars.VITE_MINECRAFT_SERVER_IP }}
+      - name: Prepare SPA fallback and Apache config
+        run: |
+          cp dist/index.html dist/404.html
+          cp .htaccess dist/.htaccess
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
