@@ -109,8 +109,8 @@ app.get("/api/health", async (_request, reply) => {
     }
   }
 
-  return reply.send({
-    status: database === "unavailable" ? "degraded" : "ok",
+  return reply.code(database === "unavailable" ? 503 : 200).send({
+    status: database === "ok" || database === "not_configured" ? "ok" : "degraded",
     service: "zentrixcraft-api",
     database,
     time: new Date().toISOString(),
@@ -149,7 +149,11 @@ app.setErrorHandler((error, request, reply) => {
 app.addHook("onClose", async () => { if (pool) await pool.end(); });
 
 try {
-  await initializeDatabase();
+  try {
+    await initializeDatabase();
+  } catch (error) {
+    app.log.error({ err: error }, "Database initialization failed; API will start in degraded mode");
+  }
   await app.listen({ port: config.port, host: config.host });
 } catch (error) {
   app.log.error(error);
