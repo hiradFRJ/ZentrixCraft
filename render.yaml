@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: zentrixcraft-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://hiradfrj.github.io
+      - key: DATABASE_URL
+        sync: false
+      - key: MINECRAFT_HOST
+        sync: false
+      - key: MINECRAFT_PORT
+        value: 25565
+      - key: STATUS_TIMEOUT_MS
+        value: 3500
