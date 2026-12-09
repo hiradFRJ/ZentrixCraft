@@ -8,7 +8,7 @@ export type ServerStatus = {
 };
 
 const apiBase = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "");
-export const serverAddress = (import.meta.env.VITE_MINECRAFT_SERVER_IP as string | undefined)?.trim() ?? "";
+export const serverAddress = (import.meta.env.VITE_MINECRAFT_SERVER_IP as string | undefined)?.trim() || "MC.ZentrixCraft.iR";
 
 export async function getServerStatus(): Promise<ServerStatus | null> {
   if (!apiBase) return null;
