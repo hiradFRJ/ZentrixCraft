@@ -32,10 +32,6 @@ jobs:
           GITHUB_PAGES: "true"
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_MINECRAFT_SERVER_IP: ${{ vars.VITE_MINECRAFT_SERVER_IP }}
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

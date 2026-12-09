@@ -64,7 +64,7 @@ Minecraft status is fetched through the documented mcstatus.io Java status API. 
 
 The workflow at `.github/workflows/deploy-pages.yml` builds the Vite site and deploys `dist/` to GitHub Pages on every push to `main`.
 
-The project Pages base path is configured as `/ZentrixCraft/`. The workflow also requests Pages enablement. If GitHub asks for a one-time repository setting, open **Settings → Pages → Build and deployment** and select **GitHub Actions**.
+The project Pages base path is configured as `/ZentrixCraft/`. Before the first deployment, open **Settings → Pages → Build and deployment** in this repository and select **GitHub Actions**. The connected GitHub integration cannot create the initial Pages site for this repository, so this one-time setting must be enabled manually.
 
 Optional repository Actions variables:
 - `VITE_API_URL`: public URL of the deployed Node.js API.
