@@ -9,9 +9,13 @@ export const pool = config.databaseUrl
       max: 5,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 5_000,
-      ...(config.nodeEnv === "production" ? { ssl: { rejectUnauthorized: false } } : {}),
+      ...(config.nodeEnv === "production" ? { ssl: { rejectUnauthorized: true } } : {}),
     })
   : null;
+
+pool?.on("error", (error) => {
+  console.error("Unexpected PostgreSQL pool error:", error.message);
+});
 
 export async function initializeDatabase() {
   if (!pool) {
