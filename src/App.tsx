@@ -3,340 +3,104 @@ import BrandMark from "./components/BrandMark";
 import { getServerStatus, serverAddress, submitFeedback, type ServerStatus } from "./lib/api";
 import "./App.css";
 
-type Language = "en" | "fa";
-type IconName = "sparkles" | "users" | "shield" | "calendar" | "arrow" | "copy" | "check" | "menu" | "globe" | "pickaxe";
-
-const iconPaths: Record<IconName, string> = {
-  sparkles: "M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zm7 11 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14zM5 2l1 2.5L8.5 5.5 6 6.5 5 9 4 6.5 1.5 5.5 4 4.5 5 2z",
-  users: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
-  shield: "M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zm-3-11 2 2 4-4",
-  calendar: "M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
-  arrow: "M7 17 17 7M7 7h10v10",
-  copy: "M8 8V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4M4 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z",
-  check: "m5 12 4 4L19 6",
-  menu: "M4 7h16M4 12h16M4 17h16",
-  globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm-10-10h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
-  pickaxe: "m14 7 3-3 6 6-3 3M2 22 14 10m-5-5 4-3 6 6-3 4m-9-3 5 5",
+type Language = "fa" | "en";
+type Page = "home" | "server" | "world" | "community" | "faq";
+const base = "/ZentrixCraft/";
+const pageFromPath = (): Page => {
+  const part = window.location.pathname.replace(/\/$/, "").split("/").pop();
+  return (["server", "world", "community", "faq"].includes(part || "") ? part : "home") as Page;
 };
-
-function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d={iconPaths[name]} />
-    </svg>
-  );
-}
-
-const text = {
-  en: {
-    announcement: "A new world is taking shape",
-    navHome: "Home", navWorld: "The world", navCommunity: "Community", navFaq: "FAQ",
-    join: "Join the adventure", eyebrow: "MORE THAN A SERVER",
-    titleA: "Build your", titleB: "next world.",
-    intro: "A place for big ideas, unexpected adventures, and the friends you meet along the way.",
-    explore: "Explore ZentrixCraft", discover: "Discover the world",
-    address: "SERVER ADDRESS", coming: "IP announcement coming soon",
-    copy: "Copy address", copied: "Copied!", live: "LIVE SERVER STATUS",
-    waiting: "Waiting for server connection", online: "Online", offline: "Offline",
-    unconfigured: "Not connected", players: "Players online", version: "Version",
-    worldsEyebrow: "MADE FOR PLAYERS", worldsTitle: "Your world. Your way.",
-    worldsIntro: "A thoughtful Minecraft experience built around the things that make every session worth coming back to.",
-    survivalTitle: "Room to create", survivalBody: "Make a home, shape the landscape, and turn a small idea into something unforgettable.",
-    communityTitle: "Better together", connectBody: "Meet other builders, share discoveries, and make the world feel a little less empty.",
-    eventsTitle: "Always something new", eventsBody: "Community moments, creative challenges, and fresh reasons to jump back in.",
-    safeTitle: "A world with care", safeBody: "Clear community guidelines and thoughtful moderation help keep the experience welcoming.",
-    communityEyebrow: "FIND YOUR PEOPLE", communitySectionBody: "ZentrixCraft is being prepared for its first explorers. Follow the project and be part of what comes next.",
-    feedbackTitle: "Help shape the world",
-    feedbackBody: "Have an idea for ZentrixCraft? Send a short suggestion. Please do not include private or personal information.",
-    placeholder: "Your suggestion…", send: "Send suggestion", sending: "Sending…",
-    thanks: "Thanks! Your suggestion was received.",
-    feedbackError: "The feedback service is not connected yet. Please try again later.",
-    faqEyebrow: "GOOD TO KNOW", faqTitle: "A few quick answers.",
-    q1: "How do I join ZentrixCraft?",
-    a1: "The server address will be published here when the Minecraft server is ready. The Join button will become active at that time.",
-    q2: "Which Minecraft edition is supported?",
-    a2: "The exact edition and supported versions will be announced with the server details.",
-    q3: "Is ZentrixCraft free to play?",
-    a3: "The website does not currently list paid access or purchases. Any future store or payment feature will be clearly explained before launch.",
-    q4: "Where can I get updates?",
-    a4: "Check this page and the project's GitHub repository for official updates. Community links will be added when they are ready.",
-    footerLine: "Built for the joy of making something together.",
-    footerNote: "Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.",
-    footerLinks: "Project links",
-  },
+const copy = {
   fa: {
-    announcement: "یک دنیای تازه در حال شکل‌گیری است",
-    navHome: "خانه", navWorld: "دنیای ما", navCommunity: "جامعه", navFaq: "سؤالات",
-    join: "شروع ماجراجویی", eyebrow: "بیشتر از یک سرور",
-    titleA: "دنیای بعدی‌ات را", titleB: "بساز.",
-    intro: "جایی برای ایده‌های بزرگ، ماجراجویی‌های غیرمنتظره و دوستانی که در مسیر پیدا می‌کنی.",
-    explore: "گشت‌وگذار در زنتریکس‌کرفت", discover: "دنیای ما را ببین",
-    address: "آدرس سرور", coming: "آدرس سرور به‌زودی اعلام می‌شود",
-    copy: "کپی آدرس", copied: "کپی شد!", live: "وضعیت زنده سرور",
-    waiting: "در انتظار اتصال سرور", online: "آنلاین", offline: "آفلاین",
-    unconfigured: "متصل نشده", players: "بازیکنان آنلاین", version: "نسخه",
-    worldsEyebrow: "برای بازیکنان ساخته شده", worldsTitle: "دنیای تو، به روش تو.",
-    worldsIntro: "تجربه‌ای بافکر از ماینکرفت که دور چیزهایی ساخته می‌شود که هر بار بازگشت به بازی را جذاب می‌کنند.",
-    survivalTitle: "فضایی برای خلاقیت", survivalBody: "خانه‌ای بساز، منظره را تغییر بده و یک ایده کوچک را به چیزی فراموش‌نشدنی تبدیل کن.",
-    communityTitle: "با هم بهتر است", connectBody: "با سازندگان دیگر آشنا شو، کشفیاتت را به اشتراک بگذار و دنیا را زنده‌تر کن.",
-    eventsTitle: "همیشه اتفاق تازه‌ای هست", eventsBody: "لحظه‌های اجتماعی، چالش‌های خلاقانه و دلیل‌های تازه برای برگشتن به بازی.",
-    safeTitle: "دنیایی با احترام", safeBody: "قوانین روشن و نظارت مسئولانه کمک می‌کنند فضا برای همه دوستانه بماند.",
-    communityEyebrow: "آدم‌های خودت را پیدا کن",
-    communitySectionBody: "زنتریکس‌کرفت برای اولین ماجراجویان آماده می‌شود. همراه پروژه باش و در آینده‌اش نقش داشته باش.",
-    feedbackTitle: "در ساخت دنیا سهیم شو",
-    feedbackBody: "ایده‌ای برای زنتریکس‌کرفت داری؟ پیشنهاد کوتاهی بفرست. لطفاً اطلاعات خصوصی یا شخصی ننویس.",
-    placeholder: "پیشنهاد تو…", send: "ارسال پیشنهاد", sending: "در حال ارسال…",
-    thanks: "ممنون! پیشنهادت دریافت شد.",
-    feedbackError: "سرویس پیشنهادها هنوز متصل نشده است. بعداً دوباره امتحان کن.",
-    faqEyebrow: "خوب است بدانید", faqTitle: "چند پاسخ کوتاه.",
-    q1: "چطور به زنتریکس‌کرفت بپیوندم؟",
-    a1: "وقتی سرور ماینکرفت آماده شد، آدرس آن همین‌جا منتشر می‌شود و دکمه ورود فعال خواهد شد.",
-    q2: "کدام نسخه ماینکرفت پشتیبانی می‌شود؟",
-    a2: "نسخه و نوع دقیق ماینکرفت هم‌زمان با جزئیات سرور اعلام خواهد شد.",
-    q3: "بازی در زنتریکس‌کرفت رایگان است؟",
-    a3: "در حال حاضر دسترسی پولی یا خریدی در سایت معرفی نشده است. هر قابلیت فروشگاهی یا پرداختی احتمالی پیش از شروع به‌روشنی توضیح داده می‌شود.",
-    q4: "از کجا خبرهای جدید را دنبال کنم؟",
-    a4: "برای خبرهای رسمی این صفحه و مخزن گیت‌هاب پروژه را دنبال کن. لینک‌های جامعه پس از آماده‌شدن اضافه می‌شوند.",
-    footerLine: "ساخته‌شده برای لذت خلق‌کردن در کنار هم.",
-    footerNote: "این محصول رسمی Minecraft نیست و مورد تأیید یا وابسته به Mojang یا Microsoft نیست.",
-    footerLinks: "لینک‌های پروژه",
+    nav: ["خانه", "سرور", "دنیا", "جامعه", "سؤالات"], join: "ورود به سرور", tagline: "دنیای خودت را بساز",
+    heroKicker: "یک ماجراجویی تازه شروع می‌شود", heroTitle: "ماجراجویی تو،\nاز اینجا شروع می‌شود.", heroBody: "ZentrixCraft جایی برای ساختن، کشف‌کردن و تجربه‌کردن ماینکرفت در کنار دیگر بازیکنان است.", explore: "راهنمای ورود", discover: "کشف دنیا",
+    address: "آدرس سرور", copy: "کپی آدرس", copied: "کپی شد", status: "وضعیت سرور", waiting: "وضعیت در دسترس نیست", online: "آنلاین", offline: "آفلاین", players: "بازیکنان", version: "نسخه",
+    serverTitle: "به ZentrixCraft بپیوند", serverIntro: "برای اتصال، آدرس سرور را کپی کن و در فهرست Multiplayer ماینکرفت اضافه کن.", steps: ["Minecraft Java را اجرا کن.", "وارد بخش Multiplayer شو.", "گزینه Add Server را انتخاب کن.", "آدرس زیر را وارد کن و به سرور بپیوند."], edition: "ادیشن و نسخه", editionBody: "سرور برای Minecraft Java در نظر گرفته شده است. نسخه‌های دقیق سازگار هنگام افتتاح اعلام می‌شوند.", gameplay: "گیم‌پلی", gameplayBody: "حالت‌های بازی، افزونه‌ها و امکانات اختصاصی پس از نهایی‌شدن تنظیمات رسمی معرفی خواهند شد.", rules: "قوانین پایه", rulesBody: "به بازیکنان احترام بگذار، از تقلب و آزار دیگران خودداری کن و مشکلات را از راه‌های رسمی گزارش بده.",
+    worldTitle: "دنیایی برای ساختن", worldIntro: "هر ماجراجویی با یک ایده شروع می‌شود. اینجا می‌توانی بسازی، کشف کنی و لحظه‌های تازه‌ای رقم بزنی.", cards: [["خلاقیت بدون مرز","ایده‌هایت را به سازه‌ها و تجربه‌هایی به‌یادماندنی تبدیل کن."],["ماجراجویی گروهی","با بازیکنان دیگر همراه شو و تجربه‌های تازه بساز."],["رویدادهای اجتماعی","چالش‌ها و برنامه‌های اجتماعی در مسیر توسعه جامعه معرفی می‌شوند."],["فضای دوستانه","احترام متقابل و قوانین روشن، پایه‌های یک جامعه سالم‌اند."]],
+    communityTitle: "جامعه را با هم می‌سازیم", communityBody: "ZentrixCraft برای اولین بازیکنان آماده می‌شود. پیشنهادها و ایده‌هایت کمک می‌کنند مسیر پروژه بهتر شکل بگیرد.", github: "مشاهده مخزن GitHub", feedbackTitle: "ایده‌ات را با ما به اشتراک بگذار", feedbackBody: "پیشنهاد کوتاهی برای بهترشدن ZentrixCraft بنویس. اطلاعات شخصی ارسال نکن.", placeholder: "پیشنهاد تو…", send: "ارسال پیشنهاد", sending: "در حال ارسال…", thanks: "پیشنهادت دریافت شد، ممنون!", error: "ارسال پیشنهاد فعلاً ممکن نیست.", faqTitle: "پاسخ پرسش‌های پرتکرار", questions: [["چطور وارد سرور شوم؟","آدرس سرور را در بخش Multiplayer ماینکرفت اضافه کن. راهنمای کامل در صفحه سرور قرار دارد."],["کدام نسخه پشتیبانی می‌شود؟","نسخه‌های دقیق و سازگاری کلاینت هنگام افتتاح رسمی اعلام می‌شود."],["آیا ورود رایگان است؟","در حال حاضر دسترسی پولی معرفی نشده است؛ هر تغییر احتمالی پیش از اجرا شفاف اعلام خواهد شد."],["خبرهای جدید را کجا ببینم؟","این سایت و مخزن GitHub پروژه منابع رسمی اطلاع‌رسانی هستند."]],
+    footer: "ساخته‌شده برای لذت خلق‌کردن در کنار هم.", note: "ZentrixCraft محصول رسمی Minecraft نیست و وابسته به Mojang یا Microsoft نیست."
   },
+  en: {
+    nav: ["Home", "Server", "World", "Community", "FAQ"], join: "Join server", tagline: "MAKE YOUR WORLD",
+    heroKicker: "A new adventure begins", heroTitle: "Your next adventure\nstarts right here.", heroBody: "ZentrixCraft is a place to build, explore, and experience Minecraft alongside other players.", explore: "How to join", discover: "Explore the world",
+    address: "SERVER ADDRESS", copy: "Copy address", copied: "Copied", status: "SERVER STATUS", waiting: "Status unavailable", online: "Online", offline: "Offline", players: "Players", version: "Version",
+    serverTitle: "Join ZentrixCraft", serverIntro: "Copy the server address and add it from Minecraft's Multiplayer menu.", steps: ["Launch Minecraft Java.", "Open Multiplayer.", "Choose Add Server.", "Enter the address below and join."], edition: "Edition & version", editionBody: "The server is planned for Minecraft Java. Exact compatible versions will be announced at launch.", gameplay: "Gameplay", gameplayBody: "Game modes, plugins, and custom features will be announced once configuration is finalized.", rules: "Community basics", rulesBody: "Respect other players, avoid cheating or harassment, and report issues through official channels.",
+    worldTitle: "A world made to create", worldIntro: "Every adventure starts with an idea. Build, explore, and make new memories together.", cards: [["Room for creativity","Turn your ideas into builds and memorable experiences."],["Shared adventures","Team up with other players and discover new experiences."],["Community events","Challenges and community activities will be shared as the project grows."],["A welcoming space","Mutual respect and clear rules are the foundation of a healthy community."]],
+    communityTitle: "Built together", communityBody: "ZentrixCraft is getting ready for its first players. Your ideas and feedback can help shape what comes next.", github: "View GitHub repository", feedbackTitle: "Share an idea", feedbackBody: "Send a short suggestion to help improve ZentrixCraft. Please don't include personal information.", placeholder: "Your suggestion…", send: "Send suggestion", sending: "Sending…", thanks: "Suggestion received. Thank you!", error: "Suggestions are temporarily unavailable.", faqTitle: "Frequently asked questions", questions: [["How do I join?","Add the server address from Minecraft's Multiplayer menu. Full steps are on the Server page."],["Which versions are supported?","Exact compatible versions will be announced at the official launch."],["Is it free to play?","No paid access is currently listed. Any future changes will be announced clearly in advance."],["Where can I get updates?","This website and the project's GitHub repository are official update sources."]],
+    footer: "Built for the joy of making something together.", note: "Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft."
+  }
 } as const;
 
 function App() {
   const [language, setLanguage] = useState<Language>("fa");
+  const [page, setPage] = useState<Page>(pageFromPath);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [serverStatus, setServerStatus] = useState<ServerStatus | null>(null);
-  const [statusUnavailable, setStatusUnavailable] = useState(false);
+  const [status, setStatus] = useState<ServerStatus | null>(null);
   const [copied, setCopied] = useState(false);
   const [suggestion, setSuggestion] = useState("");
   const [sending, setSending] = useState(false);
-  const [feedbackMessage, setFeedbackMessage] = useState("");
-  const t = text[language];
-  const isRtl = language === "fa";
+  const [message, setMessage] = useState("");
+  const t = copy[language];
+  const rtl = language === "fa";
 
   useEffect(() => {
-    const route = window.location.pathname.replace(/\/$/, "").split("/").pop() || "";
-    const routeTargets: Record<string, string> = {
-      server: "server", world: "world", community: "community", faq: "faq",
-    };
-    const titles: Record<string, string> = {
-      server: "Minecraft Server & How to Join",
-      world: "Explore the ZentrixCraft World",
-      community: "ZentrixCraft Community",
-      faq: "ZentrixCraft FAQ",
-    };
-    document.title = (titles[route] ? titles[route] + " | " : "") + "ZentrixCraft";
-    const target = routeTargets[route];
-    if (target) window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    const onPop = () => { setPage(pageFromPath()); window.scrollTo(0, 0); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
-
   useEffect(() => {
-    let mounted = true;
-    const refresh = async () => {
-      try {
-        const nextStatus = await getServerStatus();
-        if (mounted) {
-          setServerStatus(nextStatus);
-          setStatusUnavailable(nextStatus === null);
-        }
-      } catch {
-        if (mounted) setStatusUnavailable(true);
-      }
-    };
+    document.documentElement.lang = language;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    const names = { home: "Home", server: "Server", world: "World", community: "Community", faq: "FAQ" };
+    document.title = page === "home" ? "ZentrixCraft — Make Your World" : `${names[page]} | ZentrixCraft`;
+  }, [page, language, rtl]);
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => { try { const result = await getServerStatus(); if (active) setStatus(result); } catch { if (active) setStatus(null); } };
     void refresh();
-    const timer = window.setInterval(() => void refresh(), 30_000);
-    return () => { mounted = false; window.clearInterval(timer); };
+    const timer = window.setInterval(() => void refresh(), 30000);
+    return () => { active = false; window.clearInterval(timer); };
   }, []);
 
-  const copyAddress = async () => {
-    if (!serverAddress) return;
-    try {
-      await navigator.clipboard.writeText(serverAddress);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch { setCopied(false); }
+  const navigate = (next: Page) => {
+    const path = next === "home" ? base : `${base}${next}`;
+    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    setPage(next); setMenuOpen(false); window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  const sendSuggestion = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (suggestion.trim().length < 10 || sending) return;
-    setSending(true);
-    setFeedbackMessage("");
-    try {
-      await submitFeedback(suggestion.trim());
-      setSuggestion("");
-      setFeedbackMessage(t.thanks);
-    } catch {
-      setFeedbackMessage(t.feedbackError);
-    } finally { setSending(false); }
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); if (suggestion.trim().length < 10 || sending) return;
+    setSending(true); setMessage("");
+    try { await submitFeedback(suggestion.trim()); setSuggestion(""); setMessage(t.thanks); }
+    catch { setMessage(t.error); } finally { setSending(false); }
   };
+  const copyIp = async () => {
+    try { await navigator.clipboard.writeText(serverAddress); setCopied(true); window.setTimeout(() => setCopied(false), 1600); } catch { setCopied(false); }
+  };
+  const statusText = !status?.configured ? t.waiting : status.online ? t.online : t.offline;
 
-  const statusLabel = !serverStatus
-    ? statusUnavailable ? t.unconfigured : t.waiting
-    : !serverStatus.configured ? t.unconfigured : serverStatus.online ? t.online : t.offline;
-  const statusTone = serverStatus?.configured ? serverStatus.online ? "online" : "offline" : "pending";
+  return <div className="site-shell" dir={rtl ? "rtl" : "ltr"}>
+    <header className="site-header">
+      <button className="brand" onClick={() => navigate("home")} aria-label="ZentrixCraft home"><BrandMark size={39}/><span><b>ZENTRIX<span>CRAFT</span></b><small>{t.tagline}</small></span></button>
+      <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+        {(["home","server","world","community","faq"] as Page[]).map((item,i)=><button key={item} className={page===item?"active":""} onClick={()=>navigate(item)}>{t.nav[i]}</button>)}
+      </nav>
+      <div className="header-actions"><button className="language" onClick={()=>setLanguage(rtl?"en":"fa")}>{rtl?"EN":"فا"}</button><button className="button button-primary header-join" onClick={()=>navigate("server")}>{t.join} <span>↗</span></button><button className="menu-toggle" onClick={()=>setMenuOpen(v=>!v)} aria-label="Toggle menu">☰</button></div>
+    </header>
 
-  return (
-    <div className={`site-shell ${isRtl ? "rtl" : "ltr"}`} dir={isRtl ? "rtl" : "ltr"} lang={language}>
-      <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-      <header className="site-header">
-        <a className="brand" href="/ZentrixCraft/" aria-label="ZentrixCraft home">
-          <BrandMark size={42} />
-          <span className="brand-copy"><strong>ZENTRIX<span>CRAFT</span></strong><small>MAKE YOUR WORLD</small></span>
-        </a>
-        <nav className={`main-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
-          <a onClick={() => setMenuOpen(false)} href="#home">{t.navHome}</a>
-          <a onClick={() => setMenuOpen(false)} href="/ZentrixCraft/world">{t.navWorld}</a>
-          <a onClick={() => setMenuOpen(false)} href="/ZentrixCraft/community">{t.navCommunity}</a>
-          <a onClick={() => setMenuOpen(false)} href="/ZentrixCraft/faq">{t.navFaq}</a>
-        </nav>
-        <div className="header-actions">
-          <button className="language-toggle" onClick={() => setLanguage(isRtl ? "en" : "fa")} aria-label={isRtl ? "Switch to English" : "تغییر زبان به فارسی"}>
-            <Icon name="globe" size={17} /><span>{isRtl ? "EN" : "فا"}</span>
-          </button>
-          <a className="button button-small button-primary header-join" href="/ZentrixCraft/server">{t.join}<Icon name="arrow" size={15} /></a>
-          <button className="mobile-menu" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
-            <Icon name="menu" size={22} />
-          </button>
-        </div>
-      </header>
-
-      <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" />{t.eyebrow}</div>
-            <h1>{t.titleA}<br /><span>{t.titleB}</span></h1>
-            <p className="hero-description">{t.intro}</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="/ZentrixCraft/server">{t.explore}<Icon name="arrow" size={17} /></a>
-              <a className="button button-quiet" href="/ZentrixCraft/world">{t.discover}<span className="button-play">↗</span></a>
-            </div>
-            <div className="hero-proof">
-              <div className="proof-avatars" aria-hidden="true"><span>✦</span><span>◈</span><span>▧</span></div>
-              <div><strong>{isRtl ? "یک ماجراجویی تازه" : "A fresh adventure"}</strong><small>{isRtl ? "در حال آماده‌سازی برای شروع" : "Getting ready for launch"}</small></div>
-            </div>
-          </div>
-          <div className="hero-visual" aria-label="ZentrixCraft logo artwork">
-            <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" /><div className="visual-grid" /><div className="visual-glow" />
-            <div className="visual-logo"><BrandMark size={250} /></div>
-            <span className="pixel pixel-a" /><span className="pixel pixel-b" /><span className="pixel pixel-c" />
-            <span className="visual-tag tag-top"><i />{isRtl ? "ساخته‌شده برای خلاقیت" : "BUILT FOR CREATIVITY"}</span>
-            <span className="visual-tag tag-bottom">ZC<span> / </span>001</span>
-          </div>
-        </section>
-
-        <section className="server-panel section-wrap" id="server">
-          <div className="server-main">
-            <div className="server-icon"><Icon name="pickaxe" size={23} /></div>
-            <div className="server-copy"><span className="section-kicker">{t.address}</span><strong className={serverAddress ? "server-ip" : "server-ip server-ip-muted"}>{serverAddress || t.coming}</strong></div>
-            <button className="copy-button" onClick={() => void copyAddress()} disabled={!serverAddress}><Icon name={copied ? "check" : "copy"} size={17} />{copied ? t.copied : t.copy}</button>
-          </div>
-          <div className="server-divider" />
-          <div className="server-live">
-            <div className="live-heading"><span className={`status-indicator ${statusTone}`} /><div><span className="section-kicker">{t.live}</span><strong>{statusLabel}</strong></div></div>
-            <div className="server-meta">
-              <div><span>{t.players}</span><strong>{serverStatus?.configured ? serverStatus.players?.online ?? "—" : "—"}</strong></div>
-              <div><span>{t.version}</span><strong>{serverStatus?.version || "—"}</strong></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="server-details section-wrap" aria-labelledby="server-details-title">
-          <div className="section-heading"><span className="eyebrow"><span className="eyebrow-dot" />{isRtl ? "اطلاعات رسمی سرور" : "SERVER GUIDE"}</span><h2 id="server-details-title">{isRtl ? "همه‌چیز درباره سرور" : "Everything about the server"}</h2><p>{isRtl ? "اطلاعات اتصال و راهنمای شروع؛ جزئیات تأییدنشده را حدس نمی‌زنیم و پس از نهایی‌شدن تنظیمات اعلام می‌کنیم." : "Connection details and a quick-start guide. Unconfirmed details will be published only after the server configuration is finalized."}</p></div>
-          <div className="server-detail-grid">
-            <article className="feature-card"><span className="feature-index">01 / ADDRESS</span><h3>{isRtl ? "آدرس اتصال" : "Server address"}</h3><p className="server-ip">MC.ZentrixCraft.iR</p><p>{isRtl ? "در Minecraft Java، بخش Multiplayer را باز کن، Add Server را بزن و آدرس را وارد کن." : "Open Minecraft Java, choose Multiplayer → Add Server, and enter the address above."}</p></article>
-            <article className="feature-card"><span className="feature-index">02 / EDITION</span><h3>{isRtl ? "نسخه و ادیشن" : "Edition & version"}</h3><p>{isRtl ? "Minecraft Java؛ نسخه‌های دقیق و سازگاری کلاینت هنگام افتتاح رسمی اعلام می‌شود." : "Minecraft Java. Exact supported versions and client compatibility will be announced at launch."}</p></article>
-            <article className="feature-card"><span className="feature-index">03 / GAMEPLAY</span><h3>{isRtl ? "سبک بازی" : "Gameplay"}</h3><p>{isRtl ? "مودها، حالت‌های بازی، اقتصاد و ویژگی‌های اختصاصی پس از تأیید تنظیمات معرفی می‌شوند." : "Game modes, plugins, economy, and custom features will be described once confirmed."}</p></article>
-            <article className="feature-card"><span className="feature-index">04 / COMMUNITY</span><h3>{isRtl ? "قوانین و احترام" : "Rules & respect"}</h3><p>{isRtl ? "به بازیکنان احترام بگذار، از تقلب و آزار دوری کن و برای گزارش مشکل از راه‌های رسمی استفاده کن." : "Respect other players, avoid cheating or harassment, and use official channels to report issues."}</p></article>
-          </div>
-        </section>
-
-        <section className="world-section section-wrap" id="world">
-          <div className="section-heading">
-            <span className="eyebrow"><span className="eyebrow-dot" />{t.worldsEyebrow}</span>
-            <h2>{t.worldsTitle}</h2><p>{t.worldsIntro}</p>
-          </div>
-          <div className="feature-grid">
-            <article className="feature-card feature-card-large">
-              <div className="feature-icon"><Icon name="sparkles" size={22} /></div><span className="feature-index">01 / CREATE</span>
-              <h3>{t.survivalTitle}</h3><p>{t.survivalBody}</p>
-              <div className="feature-decoration terrain-decoration"><span /><span /><span /><span /><span /></div>
-            </article>
-            <article className="feature-card">
-              <div className="feature-icon"><Icon name="users" size={22} /></div><span className="feature-index">02 / CONNECT</span>
-              <h3>{t.communityTitle}</h3><p>{t.connectBody}</p>
-              <div className="feature-decoration people-decoration"><span>✦</span><span>◈</span><span>✧</span></div>
-            </article>
-            <article className="feature-card">
-              <div className="feature-icon"><Icon name="calendar" size={22} /></div><span className="feature-index">03 / PLAY</span>
-              <h3>{t.eventsTitle}</h3><p>{t.eventsBody}</p>
-              <div className="feature-decoration event-decoration"><span /><span /><span /></div>
-            </article>
-            <article className="feature-card feature-card-wide">
-              <div className="feature-icon"><Icon name="shield" size={22} /></div><span className="feature-index">04 / RESPECT</span>
-              <h3>{t.safeTitle}</h3><p>{t.safeBody}</p>
-              <div className="feature-decoration shield-decoration"><Icon name="shield" size={75} /></div>
-            </article>
-          </div>
-        </section>
-
-        <section className="community-section section-wrap" id="community">
-          <div className="community-art">
-            <div className="community-ring" /><div className="community-mark"><BrandMark size={132} /></div>
-            <span className="community-pixel pixel-d" /><span className="community-pixel pixel-e" />
-          </div>
-          <div className="community-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" />{t.communityEyebrow}</span>
-            <h2>{t.communityTitle}</h2><p>{t.communitySectionBody}</p>
-            <a className="text-link" href="https://github.com/hiradFRJ/ZentrixCraft" target="_blank" rel="noreferrer">
-              {isRtl ? "مخزن گیت‌هاب پروژه" : "Explore the project on GitHub"}<Icon name="arrow" size={17} />
-            </a>
-          </div>
-        </section>
-
-        <section className="feedback-section section-wrap">
-          <div className="feedback-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" />{isRtl ? "با هم بهترش می‌کنیم" : "BETTER, TOGETHER"}</span>
-            <h2>{t.feedbackTitle}</h2><p>{t.feedbackBody}</p>
-          </div>
-          <form className="feedback-form" onSubmit={(event) => void sendSuggestion(event)}>
-            <label className="visually-hidden" htmlFor="suggestion">{t.placeholder}</label>
-            <textarea id="suggestion" value={suggestion} onChange={(event) => setSuggestion(event.target.value.slice(0, 1000))} placeholder={t.placeholder} minLength={10} maxLength={1000} rows={3} required />
-            <div className="feedback-submit-row">
-              <small>{suggestion.length}/1000</small>
-              <button className="button button-primary" type="submit" disabled={sending || suggestion.trim().length < 10}>{sending ? t.sending : t.send}<Icon name="arrow" size={16} /></button>
-            </div>
-            {feedbackMessage && <p className="feedback-message" role="status">{feedbackMessage}</p>}
-          </form>
-        </section>
-
-        <section className="faq-section section-wrap" id="faq">
-          <div className="section-heading"><span className="eyebrow"><span className="eyebrow-dot" />{t.faqEyebrow}</span><h2>{t.faqTitle}</h2></div>
-          <div className="faq-list">
-            {[["q1", "a1"], ["q2", "a2"], ["q3", "a3"], ["q4", "a4"]].map(([question, answer]) => (
-              <details className="faq-item" key={question}>
-                <summary>{t[question as keyof typeof t]}<span className="faq-plus">+</span></summary>
-                <p>{t[answer as keyof typeof t]}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer section-wrap">
-        <div className="footer-top">
-          <a className="brand" href="/ZentrixCraft/"><BrandMark size={38} /><span className="brand-copy"><strong>ZENTRIX<span>CRAFT</span></strong><small>MAKE YOUR WORLD</small></span></a>
-          <p>{t.footerLine}</p>
-          <div className="footer-links"><span>{t.footerLinks}</span><a href="https://github.com/hiradFRJ/ZentrixCraft" target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={13} /></a><a href="#faq">{t.navFaq}</a></div>
-        </div>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} ZentrixCraft</span><span>{t.footerNote}</span>
-          <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑ <span>{isRtl ? "بازگشت به بالا" : "Back to top"}</span></button>
-        </div>
-      </footer>
-    </div>
-  );
+    <main key={page} className="page-transition">
+      {page==="home" && <>
+        <section className="hero wrap"><div className="hero-copy"><span className="eyebrow"><i/>{t.heroKicker}</span><h1>{t.heroTitle.split("\n").map((line,i)=><span key={i}>{line}{i===0?<br/>:null}</span>)}</h1><p>{t.heroBody}</p><div className="hero-actions"><button className="button button-primary" onClick={()=>navigate("server")}>{t.explore} <span>↗</span></button><button className="button button-ghost" onClick={()=>navigate("world")}>{t.discover} <span>→</span></button></div><div className="hero-note"><span className="pulse-dot"/> {rtl?"در حال آماده‌سازی برای اولین بازیکنان":"Preparing for the first players"}</div></div><div className="hero-art"><div className="art-grid"/><div className="art-ring ring-a"/><div className="art-ring ring-b"/><div className="art-logo"><BrandMark size={210}/></div><span className="art-chip">ZC / 001</span><span className="art-spark">✦</span></div></section>
+        <section className="home-server wrap"><div><small>{t.address}</small><strong>{serverAddress}</strong></div><button className="copy-button" onClick={()=>void copyIp()}>{copied?t.copied:t.copy} <span>{copied?"✓":"▢"}</span></button><div className="status-block"><i className={status?.online?"online":""}/><div><small>{t.status}</small><strong>{statusText}</strong></div><span>{status?.configured?status.players?.online??"—":"—"} {t.players}</span></div></section>
+        <section className="home-intro wrap"><span className="eyebrow"><i/> ZENTRIXCRAFT</span><h2>{t.worldTitle}</h2><p>{t.worldIntro}</p><button className="text-button" onClick={()=>navigate("world")}>{t.discover} ↗</button></section>
+      </>}
+      {page==="server" && <section className="content-page wrap"><PageIntro kicker="SERVER / 01" title={t.serverTitle} body={t.serverIntro}/><div className="ip-card"><div><small>{t.address}</small><strong>{serverAddress}</strong></div><button className="button button-primary" onClick={()=>void copyIp()}>{copied?t.copied:t.copy}　{copied?"✓":"▢"}</button></div><div className="steps-grid">{t.steps.map((step,i)=><article className="info-card" key={step}><small>STEP 0{i+1}</small><h3>{step}</h3></article>)}</div><div className="info-grid"><InfoCard n="01" title={t.edition} body={t.editionBody}/><InfoCard n="02" title={t.gameplay} body={t.gameplayBody}/><InfoCard n="03" title={t.rules} body={t.rulesBody}/></div><div className="status-wide"><i className={status?.online?"online":""}/><div><small>{t.status}</small><strong>{statusText}</strong></div><span>{t.version}: {status?.version||"—"}</span><span>{t.players}: {status?.players?.online??"—"}</span></div></section>}
+      {page==="world" && <section className="content-page wrap"><PageIntro kicker="THE WORLD / 02" title={t.worldTitle} body={t.worldIntro}/><div className="world-grid">{t.cards.map(([title,body],i)=><article className="world-card" key={title}><span>0{i+1} / ZENTRIX</span><div className="world-symbol">{["✧","⌘","◷","◇"][i]}</div><h3>{title}</h3><p>{body}</p></article>)}</div></section>}
+      {page==="community" && <section className="content-page wrap"><PageIntro kicker="COMMUNITY / 03" title={t.communityTitle} body={t.communityBody}/><a className="github-card" href="https://github.com/hiradFRJ/ZentrixCraft" target="_blank" rel="noreferrer"><span>⌘</span><div><small>OPEN SOURCE PROJECT</small><strong>{t.github}</strong></div><b>↗</b></a><section className="feedback"><div><span className="eyebrow"><i/> YOUR IDEAS MATTER</span><h2>{t.feedbackTitle}</h2><p>{t.feedbackBody}</p></div><form onSubmit={submit}><textarea value={suggestion} onChange={e=>setSuggestion(e.target.value.slice(0,1000))} placeholder={t.placeholder} minLength={10} maxLength={1000} required/><div><small>{suggestion.length}/1000</small><button className="button button-primary" disabled={sending||suggestion.trim().length<10}>{sending?t.sending:t.send} ↗</button></div>{message&&<p role="status">{message}</p>}</form></section></section>}
+      {page==="faq" && <section className="content-page wrap"><PageIntro kicker="HELP / 04" title={t.faqTitle} body={rtl?"پاسخ پرسش‌های مهم درباره ورود و تجربه سرور.":"Quick answers about joining and the server experience."}/><div className="faq-list">{t.questions.map(([q,a],i)=><details className="faq-item" key={q}><summary><span>0{i+1}</span>{q}<b>＋</b></summary><p>{a}</p></details>)}</div></section>}
+    </main>
+    <footer className="footer wrap"><button className="brand footer-brand" onClick={()=>navigate("home")}><BrandMark size={34}/><span><b>ZENTRIX<span>CRAFT</span></b><small>{t.tagline}</small></span></button><p>{t.footer}</p><small>{t.note}</small><span>© {new Date().getFullYear()} ZENTRIXCRAFT</span></footer>
+  </div>;
 }
-
+function PageIntro({kicker,title,body}:{kicker:string;title:string;body:string}) { return <div className="page-intro"><span className="eyebrow"><i/>{kicker}</span><h1>{title}</h1><p>{body}</p></div>; }
+function InfoCard({n,title,body}:{n:string;title:string;body:string}) { return <article className="info-card"><small>{n} / ZENTRIX GUIDE</small><h3>{title}</h3><p>{body}</p></article>; }
 export default App;
