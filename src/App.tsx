@@ -165,21 +165,21 @@ function App() {
     <div className={`site-shell ${isRtl ? "rtl" : "ltr"}`} dir={isRtl ? "rtl" : "ltr"} lang={language}>
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="ZentrixCraft home">
+        <a className="brand" href="/ZentrixCraft/" aria-label="ZentrixCraft home">
           <BrandMark size={42} />
           <span className="brand-copy"><strong>ZENTRIX<span>CRAFT</span></strong><small>MAKE YOUR WORLD</small></span>
         </a>
         <nav className={`main-nav ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
           <a onClick={() => setMenuOpen(false)} href="#home">{t.navHome}</a>
-          <a onClick={() => setMenuOpen(false)} href="#world">{t.navWorld}</a>
-          <a onClick={() => setMenuOpen(false)} href="#community">{t.navCommunity}</a>
-          <a onClick={() => setMenuOpen(false)} href="#faq">{t.navFaq}</a>
+          <a onClick={() => setMenuOpen(false)} href="/ZentrixCraft/world">{t.navWorld}</a>
+          <a onClick={() => setMenuOpen(false)} href="/ZentrixCraft/community">{t.navCommunity}</a>
+          <a onClick={() => setMenuOpen(false)} href="/ZentrixCraft/faq">{t.navFaq}</a>
         </nav>
         <div className="header-actions">
           <button className="language-toggle" onClick={() => setLanguage(isRtl ? "en" : "fa")} aria-label={isRtl ? "Switch to English" : "تغییر زبان به فارسی"}>
             <Icon name="globe" size={17} /><span>{isRtl ? "EN" : "فا"}</span>
           </button>
-          <a className="button button-small button-primary header-join" href="#server">{t.join}<Icon name="arrow" size={15} /></a>
+          <a className="button button-small button-primary header-join" href="/ZentrixCraft/server">{t.join}<Icon name="arrow" size={15} /></a>
           <button className="mobile-menu" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
             <Icon name="menu" size={22} />
           </button>
@@ -193,8 +193,8 @@ function App() {
             <h1>{t.titleA}<br /><span>{t.titleB}</span></h1>
             <p className="hero-description">{t.intro}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#server">{t.explore}<Icon name="arrow" size={17} /></a>
-              <a className="button button-quiet" href="#world">{t.discover}<span className="button-play">↗</span></a>
+              <a className="button button-primary" href="/ZentrixCraft/server">{t.explore}<Icon name="arrow" size={17} /></a>
+              <a className="button button-quiet" href="/ZentrixCraft/world">{t.discover}<span className="button-play">↗</span></a>
             </div>
             <div className="hero-proof">
               <div className="proof-avatars" aria-hidden="true"><span>✦</span><span>◈</span><span>▧</span></div>
@@ -223,6 +223,16 @@ function App() {
               <div><span>{t.players}</span><strong>{serverStatus?.configured ? serverStatus.players?.online ?? "—" : "—"}</strong></div>
               <div><span>{t.version}</span><strong>{serverStatus?.version || "—"}</strong></div>
             </div>
+          </div>
+        </section>
+
+        <section className="server-details section-wrap" aria-labelledby="server-details-title">
+          <div className="section-heading"><span className="eyebrow"><span className="eyebrow-dot" />{isRtl ? "اطلاعات رسمی سرور" : "SERVER GUIDE"}</span><h2 id="server-details-title">{isRtl ? "همه‌چیز درباره سرور" : "Everything about the server"}</h2><p>{isRtl ? "اطلاعات اتصال و راهنمای شروع؛ جزئیات تأییدنشده را حدس نمی‌زنیم و پس از نهایی‌شدن تنظیمات اعلام می‌کنیم." : "Connection details and a quick-start guide. Unconfirmed details will be published only after the server configuration is finalized."}</p></div>
+          <div className="server-detail-grid">
+            <article className="feature-card"><span className="feature-index">01 / ADDRESS</span><h3>{isRtl ? "آدرس اتصال" : "Server address"}</h3><p className="server-ip">MC.ZentrixCraft.iR</p><p>{isRtl ? "در Minecraft Java، بخش Multiplayer را باز کن، Add Server را بزن و آدرس را وارد کن." : "Open Minecraft Java, choose Multiplayer → Add Server, and enter the address above."}</p></article>
+            <article className="feature-card"><span className="feature-index">02 / EDITION</span><h3>{isRtl ? "نسخه و ادیشن" : "Edition & version"}</h3><p>{isRtl ? "Minecraft Java؛ نسخه‌های دقیق و سازگاری کلاینت هنگام افتتاح رسمی اعلام می‌شود." : "Minecraft Java. Exact supported versions and client compatibility will be announced at launch."}</p></article>
+            <article className="feature-card"><span className="feature-index">03 / GAMEPLAY</span><h3>{isRtl ? "سبک بازی" : "Gameplay"}</h3><p>{isRtl ? "مودها، حالت‌های بازی، اقتصاد و ویژگی‌های اختصاصی پس از تأیید تنظیمات معرفی می‌شوند." : "Game modes, plugins, economy, and custom features will be described once confirmed."}</p></article>
+            <article className="feature-card"><span className="feature-index">04 / COMMUNITY</span><h3>{isRtl ? "قوانین و احترام" : "Rules & respect"}</h3><p>{isRtl ? "به بازیکنان احترام بگذار، از تقلب و آزار دوری کن و برای گزارش مشکل از راه‌های رسمی استفاده کن." : "Respect other players, avoid cheating or harassment, and use official channels to report issues."}</p></article>
           </div>
         </section>
 
@@ -300,7 +310,7 @@ function App() {
 
       <footer className="site-footer section-wrap">
         <div className="footer-top">
-          <a className="brand" href="#home"><BrandMark size={38} /><span className="brand-copy"><strong>ZENTRIX<span>CRAFT</span></strong><small>MAKE YOUR WORLD</small></span></a>
+          <a className="brand" href="/ZentrixCraft/"><BrandMark size={38} /><span className="brand-copy"><strong>ZENTRIX<span>CRAFT</span></strong><small>MAKE YOUR WORLD</small></span></a>
           <p>{t.footerLine}</p>
           <div className="footer-links"><span>{t.footerLinks}</span><a href="https://github.com/hiradFRJ/ZentrixCraft" target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={13} /></a><a href="#faq">{t.navFaq}</a></div>
         </div>
