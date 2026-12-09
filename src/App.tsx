@@ -122,7 +122,7 @@ function App() {
         const nextStatus = await getServerStatus();
         if (mounted) {
           setServerStatus(nextStatus);
-          setStatusUnavailable(false);
+          setStatusUnavailable(nextStatus === null);
         }
       } catch {
         if (mounted) setStatusUnavailable(true);
