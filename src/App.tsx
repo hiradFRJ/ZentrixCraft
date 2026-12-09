@@ -116,6 +116,22 @@ function App() {
   const isRtl = language === "fa";
 
   useEffect(() => {
+    const route = window.location.pathname.replace(/\/$/, "").split("/").pop() || "";
+    const routeTargets: Record<string, string> = {
+      server: "server", world: "world", community: "community", faq: "faq",
+    };
+    const titles: Record<string, string> = {
+      server: "Minecraft Server & How to Join",
+      world: "Explore the ZentrixCraft World",
+      community: "ZentrixCraft Community",
+      faq: "ZentrixCraft FAQ",
+    };
+    document.title = (titles[route] ? titles[route] + " | " : "") + "ZentrixCraft";
+    const target = routeTargets[route];
+    if (target) window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     const refresh = async () => {
       try {
