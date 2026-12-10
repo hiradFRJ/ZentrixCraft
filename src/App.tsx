@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import BrandMark from "./components/BrandMark";
+import heroImage from "./assets/zentrixcraft-hero.webp";
 import { getServerStatus, serverAddress, submitFeedback, type ServerStatus } from "./lib/api";
 import "./App.css";
 
@@ -111,7 +112,7 @@ function App() {
             <div className="hero-image-frame">
               <img
                 className="hero-image"
-                src="https://cdn.pixabay.com/photo/2016/11/29/18/20/minecraft-1870748_1280.png"
+                src={heroImage}
                 alt="Minecraft-style mountain lake, island and shader landscape"
                 fetchPriority="high"
                 decoding="async"
@@ -135,7 +136,7 @@ function App() {
     <footer className="footer wrap"><button className="brand footer-brand" onClick={()=>navigate("home")}><BrandMark size={34}/><span><b>ZENTRIX<span>CRAFT</span></b><small>{t.tagline}</small></span></button><p>{t.footer}</p><small>{t.note}</small><span>© {new Date().getFullYear()} ZENTRIXCRAFT</span></footer>
   </div>;
 }
-// Hero image source: Pixabay, Francois_Bellay, Pixabay Content License.
+// Original locally-hosted cinematic hero artwork.
 function PageIntro({kicker,title,body}:{kicker:string;title:string;body:string}) { return <div className="page-intro"><span className="eyebrow"><i/>{kicker}</span><h1>{title}</h1><p>{body}</p></div>; }
 function InfoCard({n,title,body}:{n:string;title:string;body:string}) { return <article className="info-card"><small>{n} / ZENTRIX GUIDE</small><h3>{title}</h3><p>{body}</p></article>; }
 export default App;
