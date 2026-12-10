@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import BrandMark from "./components/BrandMark";
-import heroImage from "./assets/zentrixcraft-hero.webp";
+import heroImage from "./assets/zentrixcraft-hero.png";
 import { getServerStatus, serverAddress, submitFeedback, type ServerStatus } from "./lib/api";
 import "./App.css";
 

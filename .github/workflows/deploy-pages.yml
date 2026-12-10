@@ -20,6 +20,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Download hero image for self-hosted build
+        run: |
+          mkdir -p src/assets
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 \
+            "https://cdn.pixabay.com/photo/2016/11/29/18/20/minecraft-1870748_1280.png" \
+            --output src/assets/zentrixcraft-hero.png
+          test -s src/assets/zentrixcraft-hero.png
+          file src/assets/zentrixcraft-hero.png
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
