@@ -22,7 +22,7 @@ jobs:
             --output src/assets/zentrixcraft-hero.png
           test -s src/assets/zentrixcraft-hero.png
           file src/assets/zentrixcraft-hero.png
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm install --no-audit --no-fund
@@ -36,7 +36,7 @@ jobs:
         working-directory: server
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm install --no-audit --no-fund
