@@ -89,7 +89,7 @@ function App() {
 
     <main key={page} className="page-transition">
       {page==="home" && <>
-        <section className="hero wrap"><div className="hero-copy"><span className="eyebrow"><i/>{t.heroKicker}</span><h1>{t.heroTitle.split("\n").map((line,i)=><span key={i}>{line}{i===0?<br/>:null}</span>)}</h1><p>{t.heroBody}</p><div className="hero-actions"><button className="button button-primary" onClick={()=>navigate("server")}>{t.explore} <span>↗</span></button><button className="button button-ghost" onClick={()=>navigate("world")}>{t.discover} <span>→</span></button></div><div className="hero-note"><span className="pulse-dot"/> {rtl?"در حال آماده‌سازی برای اولین بازیکنان":"Preparing for the first players"}</div></div><div className="hero-art"><div className="art-grid"/><div className="art-ring ring-a"/><div className="art-ring ring-b"/><div className="art-logo"><BrandMark size={210}/></div><span className="art-chip">ZC / 001</span><span className="art-spark">✦</span></div></section>
+        <section className="hero wrap"><div className="hero-copy"><span className="eyebrow"><i/>{t.heroKicker}</span><h1>{t.heroTitle.split("\n").map((line,i)=><span key={i}>{line}{i===0?<br/>:null}</span>)}</h1><p>{t.heroBody}</p><div className="hero-actions"><button className="button button-primary" onClick={()=>navigate("server")}>{t.explore} <span>↗</span></button><button className="button button-ghost" onClick={()=>navigate("world")}>{t.discover} <span>→</span></button></div><div className="hero-note"><span className="pulse-dot"/> {rtl?"در حال آماده‌سازی برای اولین بازیکنان":"Preparing for the first players"}</div></div><div className="hero-art"><div className="art-grid"/><div className="art-ring ring-a"/><div className="art-ring ring-b"/><div className="art-logo"><IslandScene /></div><span className="art-chip">SURVIVE · CREATE · EXPLORE</span><span className="art-spark">✦</span><span className="art-coordinate">ZC / 001</span></div></section>
         <section className="home-server wrap"><div><small>{t.address}</small><strong>{serverAddress}</strong></div><button className="copy-button" onClick={()=>void copyIp()}>{copied?t.copied:t.copy} <span>{copied?"✓":"▢"}</span></button><div className="status-block"><i className={status?.online?"online":""}/><div><small>{t.status}</small><strong>{statusText}</strong></div><span>{status?.configured?status.players?.online??"—":"—"} {t.players}</span></div></section>
         <section className="home-intro wrap"><span className="eyebrow"><i/> ZENTRIXCRAFT</span><h2>{t.worldTitle}</h2><p>{t.worldIntro}</p><button className="text-button" onClick={()=>navigate("world")}>{t.discover} ↗</button></section>
       </>}
@@ -100,6 +100,33 @@ function App() {
     </main>
     <footer className="footer wrap"><button className="brand footer-brand" onClick={()=>navigate("home")}><BrandMark size={34}/><span><b>ZENTRIX<span>CRAFT</span></b><small>{t.tagline}</small></span></button><p>{t.footer}</p><small>{t.note}</small><span>© {new Date().getFullYear()} ZENTRIXCRAFT</span></footer>
   </div>;
+}
+function IslandScene() {
+  return <svg className="island-scene" viewBox="0 0 620 500" role="img" aria-label="Minecraft-inspired floating island with a small house and trees">
+    <defs>
+      <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b8f06b"/><stop offset="1" stopColor="#3e9b46"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="0.8" y2="1"><stop stopColor="#dce8df"/><stop offset="1" stopColor="#657c8b"/></linearGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f4c27a"/><stop offset="1" stopColor="#9b6039"/></linearGradient>
+      <filter id="islandShadow"><feGaussianBlur stdDeviation="13"/></filter>
+    </defs>
+    <ellipse cx="314" cy="425" rx="205" ry="25" fill="#04c9ed" opacity=".16" filter="url(#islandShadow)"/>
+    <path d="M92 235 286 125 518 235 315 350Z" fill="url(#grass)" stroke="#baf67c" strokeWidth="3"/>
+    <path d="M92 235 315 350 315 405 92 292Z" fill="#6d9d4c"/>
+    <path d="M315 350 518 235 518 292 315 405Z" fill="#477c42"/>
+    <path d="M92 292 315 405 518 292 477 362 315 448 132 354Z" fill="url(#stone)"/>
+    <path d="m132 354 183 94v-37l-183-92Z" fill="#c6d6d8"/><path d="m315 411 162-91v42l-162 86Z" fill="#819aa7"/>
+    {Array.from({length:7},(_,i)=><path key={i} d={`M${145+i*48} ${327-i*10} l27 14 v25 l-27-14z`} fill={i%2?"#718b98":"#e4ece7"} opacity=".9"/>)}
+    <path d="m220 215 85-49 107 53-87 51Z" fill="#f3f5ec"/><path d="m220 215 105 55v83l-105-56Z" fill="#d9e3df"/><path d="m325 270 87-51v81l-87 53Z" fill="#aebfc2"/>
+    <path d="m207 218 101-59 125 63-104 61Z" fill="url(#wood)" stroke="#9d643e" strokeWidth="3"/>
+    <path d="m207 218 122 65v17l-122-65Z" fill="#a86a3f"/><path d="m329 283 104-61v18l-104 60Z" fill="#865332"/>
+    <path d="m257 198 52-31 63 32-53 31Z" fill="#f5d19b"/><path d="m257 198 62 32v15l-62-33Z" fill="#a76b43"/><path d="m319 230 53-31v15l-53 31Z" fill="#875331"/>
+    <rect x="287" y="278" width="31" height="59" fill="#6d4938"/><rect x="338" y="285" width="34" height="30" fill="#294657"/><path d="m341 288 28 0v24h-28z" fill="#45c9e6" opacity=".6"/>
+    <g><path d="M158 231v-83h18v83" fill="#765039"/><path d="m114 147 51-61 61 61-61 31Z" fill="#42a94c"/><path d="m124 129 40-48 47 48-47 25Z" fill="#76ce50"/><path d="m143 107 21-27 25 27-25 14Z" fill="#b7f36a"/></g>
+    <g><path d="M427 226v-88h19v88" fill="#79513b"/><path d="m385 147 52-60 61 60-61 32Z" fill="#3c9848"/><path d="m395 128 42-49 47 49-47 25Z" fill="#6fc34d"/><path d="m414 105 23-28 25 28-25 14Z" fill="#b4ef69"/></g>
+    <g fill="#4ab653"><path d="m102 236 28-17 32 17-31 18Z"/><path d="m449 237 27-16 31 16-31 18Z"/><path d="m250 149 25-15 29 15-29 17Z"/></g>
+    <path d="M474 350v69" stroke="#1bc8e8" strokeWidth="5" strokeLinecap="round" opacity=".7"/>
+    <path d="M90 237 286 125l232 110" fill="none" stroke="#d4ff9b" strokeWidth="3" opacity=".65"/>
+  </svg>;
 }
 function PageIntro({kicker,title,body}:{kicker:string;title:string;body:string}) { return <div className="page-intro"><span className="eyebrow"><i/>{kicker}</span><h1>{title}</h1><p>{body}</p></div>; }
 function InfoCard({n,title,body}:{n:string;title:string;body:string}) { return <article className="info-card"><small>{n} / ZENTRIX GUIDE</small><h3>{title}</h3><p>{body}</p></article>; }
